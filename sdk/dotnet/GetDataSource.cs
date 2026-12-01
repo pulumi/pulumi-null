@@ -106,6 +106,7 @@ namespace Pulumi.Null
         /// <summary>
         /// This attribute is only present for some legacy compatibility issues and should not be used. It will be removed in a future version.
         /// </summary>
+        [Obsolete(@"This attribute is only present for some legacy compatibility issues and should not be used. It will be removed in a future version.")]
         public readonly string Id;
         /// <summary>
         /// A map of arbitrary strings that is copied into the `Outputs` attribute, and accessible directly for interpolation.
@@ -133,7 +134,9 @@ namespace Pulumi.Null
             string random)
         {
             HasComputedDefault = hasComputedDefault;
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             Inputs = inputs;
             Outputs = outputs;
             Random = random;
